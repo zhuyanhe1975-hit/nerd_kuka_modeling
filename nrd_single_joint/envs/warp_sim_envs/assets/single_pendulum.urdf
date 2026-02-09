@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot name="single_pendulum">
+  <link name="base">
+    <inertial>
+      <mass value="0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+  </link>
+
+  <link name="rod">
+    <visual>
+      <geometry>
+        <box size="1.0 0.05 0.05"/>
+      </geometry>
+      <!-- place COM at x=0.5 so gravity (down -Y) generates torque about Z -->
+      <origin xyz="0.5 0 0"/>
+      <material name="white">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="1.0 0.05 0.05"/>
+      </geometry>
+      <origin xyz="0.5 0 0"/>
+    </collision>
+    <inertial>
+      <origin xyz="0.5 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.02" ixy="0.0" ixz="0.0" iyy="0.02" iyz="0.0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="base_to_rod" type="continuous">
+    <axis xyz="0 0 1"/>
+    <origin xyz="0 0 0"/>
+    <parent link="base"/>
+    <child link="rod"/>
+    <limit effort="1000.0" velocity="50"/>
+  </joint>
+</robot>
+
